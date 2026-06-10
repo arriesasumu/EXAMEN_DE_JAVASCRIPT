@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta Atrás</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="number" id="secondsInput" placeholder="Segundos iniciales">
+        <button id="startButton">Iniciar</button>
+        <button id="restartButton" disabled>Reiniciar</button>
+        <p id="countdown"></p>
+    </div>
+    <script src="b2.js">
+        let countdownInterval;
+
+function startCountdown() {
+    const seconds = parseInt(document.getElementById('secondsInput').value);
+    if (isNaN(seconds) || seconds <= 0) {
+        alert('Ingresa un número válido de segundos');
+        return;
+    }
+
+    document.getElementById('startButton').disabled = true;
+    document.getElementById('restartButton').disabled = false;
+
+    let count = seconds;
+    const countdownElement = document.getElementById('countdown');
+
+    clearInterval(countdownInterval);
+
+    countdownInterval = setInterval(() => {
+        if (count > 0) {
+            count--;
+            countdownElement.textContent = `Tiempo restante: ${count}`;
+        } else {
+            clearInterval(countdownInterval);
+            document.getElementById('startButton').disabled = false;
+            document.getElementById('restartButton').disabled = true;
+            countdownElement.textContent = '¡Tiempo!';
+        }
+    }, 1000);
+}
+
+function restartCountdown() {
+    document.getElementById('startButton').disabled = false;
+    document.getElementById('restartButton').disabled = true;
+    clearInterval(countdownInterval);
+    document.getElementById('countdown').textContent = '';
+}
+
+document.getElementById('startButton').addEventListener('click', startCountdown);
+document.getElementById('restartButton').addEventListener('click', restartCountdown);
+    </script>
+</body>
+</html>

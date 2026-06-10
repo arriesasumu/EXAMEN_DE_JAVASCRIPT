@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const numeros = [4, 7, 10, 3, 15, 8, 21, 2];
+
+// recorremos el array con el bucle for
+for (let i = 0; i < numeros.length; i++) {
+  if (numeros[i] % 2 === 0) {
+    console.log(numeros[i] + " es par");
+  } else {
+    console.log(numeros[i] + " es impar");
+  }
+}
+
+// Calculamos y mostramos la suma y la media de todos los números
+let suma = 0;
+for (let i = 0; i < numeros.length; i++) {
+  suma += numeros[i];
+}
+console.log("La suma es: " + suma);
+console.log("La media es: " + suma / numeros.length);
+
+// Mostramos cuál es el número mayor del array 
+let numeroMayor = numeros[0];
+for (let i = 1; i < numeros.length; i++) {
+  if (numeros[i] > numeroMayor) {
+    numeroMayor = numeros[i];
+  }
+}
+console.log("El número mayor es: " + numeroMayor);
+    </script>
+</body>
+</html>
